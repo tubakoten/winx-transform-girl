@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Winx Dönüşüm - Tuba</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, #fff9c4, #ffe0e6, #ffc4dd);
+      color: #555;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* Kız container */
+    .girl {
+      position: relative;
+      width: 140px;
+      height: 260px;
+      transition: transform 0.35s ease-out, filter 0.35s ease-out;
+    }
+
+    .scene.fairy .girl {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+    }
+
+    /* Saç */
+    .hair {
+      position: absolute;
+      width: 120px;
+      height: 150px;
+      background: #8b4a24;
+      border-radius: 70px;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hair::after {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 70px;
+      background: #8b4a24;
+      border-radius: 0 0 40px 40px;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Baş */
+    .head {
+      position: absolute;
+      width: 36px;
+      height: 40px;
+      background: #ffd9b3;
+      border-radius: 4px;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+
+    /* Gövde */
+    .body {
+      position: absolute;
+      width: 48px;
+      height: 70px;
+      background: #c3ff6b; /* yeşil üst */
+      border-radius: 12px;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: background 0.35s ease-out;
+    }
+
+    .scene.fairy .body {
+      background: #ff91d0; /* peri üstü */
+    }
+
+    /* Etek/şort */
+    .skirt {
+      position: absolute;
+      width: 62px;
+      height: 70px;
+      background: #ff66b6;
+      border-radius: 40px 40px 55px 55px;
+      top: 125px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      transition: background 0.35s ease-out, transform 0.35s ease-out;
+    }
+
+    .scene.fairy .skirt {
+      background: #ff9ee0;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* Kollar */
+    .arm {
+      position: absolute;
+      width: 16px;
+      height: 82px;
+      background: #ffd9b3;
+      border-radius: 20px;
+      top: 95px;
+    }
+
+    .arm.left {
+      left: 16px;
+    }
+
+    .arm.right {
+      right: 16px;
+    }
+
+    /* Bacaklar */
+    .leg {
+      position: absolute;
+      width: 18px;
+      height: 120px;
+      background: #ffd9b3;
+      border-radius: 20px;
+      top: 180px;
+      z-index: 2;
+    }
+
+    .leg.left {
+      left: 56px;
+    }
+
+    .leg.right {
+      right: 56px;
+    }
+
+    /* Ayakkabılar */
+    .shoe {
+      position: absolute;
+      width: 28px;
+      height: 18px;
+      background: #ff66b6;
+      border-radius: 20px 20px 10px 10px;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: background 0.35s ease-out;
+    }
+
+    .scene.fairy .shoe {
+      background: #ff9ee0;
+    }
+
+    .leg.left .shoe {
+      transform: translateX(-40%);
+    }
+
+    .leg.right .shoe {
+      transform: translateX(-60%);
+    }
+
+    /* Kanatlar (sadece peri modunda görünür) */
+    .wing {
+      position: absolute;
+      width: 90px;
+      height: 120px;
+      border-radius: 60px 80px 60px 80px;
+      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #e1f5fe 40%, #fce4ff 100%);
+      opacity: 0;
+      top: 60px;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+      transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+      transform: scale(0.9);
+    }
+
+    .wing.left {
+      left: -40px;
+      transform-origin: right center;
+    }
+
+    .wing.right {
+      right: -40px;
+      transform-origin: left center;
+    }
+
+    .scene.fairy .wing {
+      opacity: 0.9;
+      transform: scale(1) translateY(-2px);
+      animation: flap 2s ease-in-out infinite;
+    }
+
+    @keyframes flap {
+      0%,100% { transform: scale(1) translateY(-2px) rotate(0deg); }
+      50% { transform: scale(1.05) translateY(-4px) rotate(3deg); }
+    }
+
+    /* Peri ışıltısı */
+    .glow {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,204,255,0.6) 40%, transparent 70%);
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease-out;
+    }
+
+    .scene.fairy .glow {
+      opacity: 1;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: translateX(-50%) scale(1); opacity: .9; }
+      50% { transform: translateX(-50%) scale(1.05); opacity: 1; }
+    }
+
+    /* Metin */
+    .label {
+      position: absolute;
+      bottom: 80px;
+      font-size: 18px;
+      color: #666;
+      text-align: center;
+      width: 100%;
+    }
+
+    .scene.fairy .label {
+      color: #7b1fa2;
+    }
+
+    .hint {
+      font-size: 13px;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="girl">
+      <div class="glow"></div>
+
+      <div class="wing left"></div>
+      <div class="wing right"></div>
+
+      <div class="hair"></div>
+      <div class="head"></div>
+      <div class="neck"></div>
+      <div class="body"></div>
+      <div class="skirt"></div>
+
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+
+      <div class="leg left">
+        <div class="shoe"></div>
+      </div>
+      <div class="leg right">
+        <div class="shoe"></div>
+      </div>
+    </div>
+
+    <div class="label" id="label">
+      Dönüşüm için tıkla ✨
+      <div class="hint">(yeniden tıklarsan normal haline döner)</div>
+    </div>
+  </div>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const label = document.getElementById("label");
+
+    scene.addEventListener("click", () => {
+      const isFairy = scene.classList.toggle("fairy");
+      if (isFairy) {
+        label.innerHTML = "Peri haline geçtin 🧚‍♀️<div class=\"hint\">dünya moduna dönmek için tekrar tıkla</div>";
+      } else {
+        label.innerHTML = "Dönüşüm için tıkla ✨<div class=\"hint\">(yeniden tıklarsan normal haline döner)</div>";
+      }
+    });
+  </script>
+</body>
+</html>

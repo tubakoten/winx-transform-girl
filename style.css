@@ -1,0 +1,211 @@
+/* --- GENEL AYARLAR --- */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #f0f4c3, #f8bbd0); /* Doğa temalı arka plan */
+    overflow: hidden;
+}
+
+.card {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- FLORA ÇİZİMİ (CSS ART) --- */
+/* Renk Değişkenleri (Resme göre) */
+:root {
+    --skin: #ffdbac;
+    --hair: #a0522d; /* Koyu sarı/kahve */
+    --top-green: #cce870; /* Fıstık yeşili */
+    --skirt-pink: #ff69b4; /* Canlı pembe */
+    --fairy-outfit: #ec407a; /* Dönüşünceki renk */
+}
+
+.flora-container {
+    position: relative;
+    width: 200px;
+    height: 400px;
+    /* Merkeze hizalama */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Zıplama efekti */
+}
+
+.character {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2; /* Kanatların önünde durması için */
+}
+
+/* KAFA ve SAÇ */
+.head-group {
+    position: relative;
+    z-index: 5;
+}
+
+.face {
+    width: 50px;
+    height: 55px;
+    background: var(--skin);
+    border-radius: 40% 40% 60% 60%; /* Çene yapısı */
+    position: relative;
+    z-index: 2;
+}
+
+.hair-back {
+    position: absolute;
+    top: -20px;
+    width: 120px;
+    height: 150px;
+    background: var(--hair);
+    border-radius: 50px 50px 20px 20px;
+    z-index: 0; /* Kafanın arkasında */
+}
+
+.hair-front {
+    position: absolute;
+    background: var(--hair);
+    z-index: 3;
+}
+.bang-left {
+    width: 30px; height: 50px;
+    top: -5px; left: -10px;
+    border-radius: 50% 0 50% 20%;
+    transform: rotate(10deg);
+}
+.bang-right {
+    width: 25px; height: 40px;
+    top: 0px; right: -5px;
+    border-radius: 0 50% 20% 50%;
+}
+
+/* VÜCUT (Kıyafetler) */
+.body-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+    margin-top: 10px;
+}
+
+.neck {
+    width: 15px;
+    height: 20px;          /* 15 -> 20 */
+    background: var(--skin);
+    border-radius: 8px;    /* hafif yuvarlak omuz */
+}
+
+
+.top-green {
+    width: 45px; height: 50px;
+    background: var(--top-green);
+    border-radius: 10px 10px 5px 5px;
+    transition: background 0.5s ease;
+}
+
+.skirt-pink {
+    width: 60px;
+    height: 60px;
+    background: var(--skirt-pink);
+    border-radius: 5px 5px 30px 30px;
+    margin-top: -2px;          /* -5'ten biraz yukarı */
+    position: relative;
+    z-index: 3;                /* bacakların üstüne çıktı */
+    transition: background 0.5s ease;
+}
+
+
+/* KOLLAR */
+.arm {
+    position: absolute;
+    width: 12px;
+    height: 90px;
+    background: var(--skin);
+    border-radius: 10px;
+    top: 25px;      /* 15 -> 25, gövdeyle hizalanır */
+    z-index: -1;
+}
+
+.left-arm { left: -15px; transform: rotate(10deg); }
+.right-arm { right: -15px; transform: rotate(-10deg); }
+
+/* BACAKLAR */
+.legs-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;       /* -10 yerine hafif pozitif */
+    z-index: 2;            /* eteğin altında */
+}
+
+.leg {
+    width: 14px;
+    height: 120px;
+    background: var(--skin);
+    border-radius: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Ayakkabılar */
+.shoe {
+    position: absolute;
+    bottom: -5px;
+    width: 20px; height: 15px;
+    background: var(--skirt-pink); /* Ayakkabı rengi etekle aynı */
+    border-radius: 10px 10px 0 0;
+    left: -3px;
+    transition: background 0.5s ease;
+}
+
+/* --- KANATLAR (Dönüşüm için) --- */
+.wings-group {
+    position: absolute;
+    top: 50px;
+    z-index: 0; /* En arkada */
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+}
+
+.wing {
+    position: absolute;
+    width: 0; height: 0; /* Başlangıçta görünmez */
+    background: linear-gradient(45deg, rgba(200,230,100,0.6), rgba(255,180,200,0.6));
+    border-radius: 0 50% 50% 50%;
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.wing.left { right: 50%; transform: rotate(-20deg); transform-origin: right center;}
+.wing.right { left: 50%; transform: rotate(20deg) scaleX(-1); transform-origin: left center;}
+
+
+/* --- DÖNÜŞÜM ANI (.transformed sınıfı eklenince) --- */
+.card.transformed .flora-container {
+    transform: translateY(-50px) scale(1.05); /* Havalan ve biraz büyü */
+}
+
+/* Kıyafet Renk Değişimi (Peri Modu) */
+.card.transformed .top-green { background: var(--fairy-outfit); }
+.card.transformed .skirt-pink { background: var(--fairy-outfit); }
+.card.transformed .shoe { background: var(--fairy-outfit); }
+.card.transformed .character { filter: drop-shadow(0 0 25px gold); /* Altın parıltı */ }
+
+/* Kanatların Açılması */
+.card.transformed .wing {
+    width: 120px; height: 160px; /* Kanat boyutu */
+    opacity: 1;
+    top: -60px;
+}
+.card.transformed .wing.left { transform: rotate(-40deg); }
+.card.transformed .wing.right { transform: rotate(40deg) scaleX(-1); }
