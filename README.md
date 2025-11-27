@@ -1,7 +1,10 @@
 ✨ Winx Transform Girl – Magical CSS Animation
+
 Bu proje, tamamen HTML / CSS / JavaScript kullanılarak hazırlanmış estetik ve minimal bir Winx dönüşüm animasyonu içerir.
+
 Ekrana tıklayınca karakter normal halinden peri formuna dönüşür — kanatlar açılır, renkler değişir ve sihirli bir parlama efekti görünür 🧚‍♀️✨
-🌟 Özellikler
+
+🌟 ÖZELLİKLER
 👧 Normal mod – pastel renklerde, minimal çizilmiş kız karakter
 🧚‍♀️ Peri mod – kanatlar, glow efekti ve renk değişimi
 ✨ Smooth transform animasyonları
