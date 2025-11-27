@@ -1,38 +1,36 @@
-✨ Winx Transform Girl – Magical CSS Animation
+✨ Winx Transform Girl — CSS Magical Girl Animation
 
-Bu proje, tamamen HTML / CSS / JavaScript kullanılarak hazırlanmış estetik ve minimal bir Winx dönüşüm animasyonu içerir.
+Minimalist HTML/CSS/JS kullanılarak hazırlanmış küçük bir sihirli dönüşüm animasyonu.
+Karaktere tıklandığında, normal halinden peri formuna dönüşür: kanatlar açılır, glow efekti belirir ve renk paleti değişir.
 
-Ekrana tıklayınca karakter normal halinden peri formuna dönüşür — kanatlar açılır, renkler değişir ve sihirli bir parlama efekti görünür 🧚‍♀️✨
+🌸 Özellikler
+Minimal kız karakter (CSS Art)
+Peri formuna dönüşüm animasyonu
+Renk, ışık ve kanat efekti
+Pure HTML + CSS + JS
+Tek dosya ile çalışır (index.html)
 
-🌟 ÖZELLİKLER
-👧 Normal mod – pastel renklerde, minimal çizilmiş kız karakter
-🧚‍♀️ Peri mod – kanatlar, glow efekti ve renk değişimi
-✨ Smooth transform animasyonları
-🎨 Tamamen CSS ile çizilmiş vektör karakter (CSS Art)
-📱 Responsive ve modern görünüm
-🚀 Tek HTML dosyasıyla çalışan mikro proje
-🎥 Önizleme (GIF veya ekran görüntüsü ekleyebilirsin)
-İstersen bana ekran görüntüsü gönder, buraya uygun boyutta ekleyebileceğim Markdown formatını hazırlayayım.
+🎬 Demo
+Projeyi tarayıcıda açarak çalıştırabilirsiniz:
+index.html
+
 🛠 Kullanılan Teknolojiler
 HTML5
-CSS3 (CSS Art, Animasyon, Transform, Gradient)
+CSS3 (Animation, Transform, Gradient, CSS Art)
 JavaScript (class toggle)
-GitHub
-📁 Proje Dosya Yapısı
-📦 winx-transform-girl
-└── index.html     # Projenin tamamı tek dosyada
+
 💡 Nasıl Çalışır?
-Tüm dönüşüm animasyonu JavaScript’teki şu satırla tetiklenir:
+Dönüşüm şu JavaScript mekanizmasıyla tetiklenir:
 scene.classList.toggle("fairy");
 Bu sınıf aktif olduğunda:
 Kanatlar görünür
-Glow efekti aktif olur
+Glow efekti açılır
 Kıyafet renkleri değişir
 Karakter hafif yukarı hareket eder
-Yazı “Peri haline geçtin 🧚‍♀️” olarak güncellenir
-👩‍💻 Yapan: Tuba Köten
-A minimalist CSS-art experiment made with love 💛
+
+👩‍💻 Geliştirici
+Tuba Köten
 GitHub: https://github.com/tubakoten
-⭐ Destek
+
 Eğer projeyi beğendiysen bir ⭐ bırakabilirsin!
 Bu tamamen hobi amaçlı yapılmış sevimli bir web animasyonu 💖
